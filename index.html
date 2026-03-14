@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUROCOIN | Infraestructura de Pagos y Soberanía Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --eu-blue: #003399;
+            --eu-yellow: #FFCC00;
+            --eu-blue-light: #0A4ABF;
+            --white: #FFFFFF;
+            --gray-50: #F8F9FA;
+            --gray-100: #E9ECEF;
+            --gray-200: #DEE2E6;
+            --gray-600: #6C757D;
+            --gray-800: #343A40;
+            --gray-900: #212529;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-900);
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--eu-blue) 0%, var(--eu-blue-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--eu-blue);
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--eu-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23003399' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, var(--eu-blue) 0%, var(--eu-blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--gray-600);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--eu-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--eu-blue-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 51, 153, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--eu-blue);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--eu-blue);
+            background: var(--gray-50);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 24px 64px rgba(0, 51, 153, 0.1);
+            border: 1px solid var(--gray-100);
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .hero-card-title {
+            font-size: 14px;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-card-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--eu-blue);
+        }
+
+        .hero-card-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray-600);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--gray-50);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 51, 153, 0.1);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--eu-blue) 0%, var(--eu-blue-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--white);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: var(--gray-600);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: var(--eu-blue);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .stat-box p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Tokenomics Section */
+        .tokenomics {
+            padding: 100px 0;
+            background: var(--gray-50);
+        }
+
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .token-chart {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+        }
+
+        .token-chart-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .token-chart-center span {
+            display: block;
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        .token-chart-center strong {
+            font-size: 24px;
+            color: var(--gray-900);
+        }
+
+        .token-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--white);
+            border-radius: 12px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .legend-info {
+            flex: 1;
+        }
+
+        .legend-info strong {
+            display: block;
+            font-size: 15px;
+            color: var(--gray-900);
+        }
+
+        .legend-info span {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .legend-percent {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--eu-blue);
+        }
+
+        /* Roadmap Section */
+        .roadmap {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gray-200);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 48px;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--gray-50);
+            padding: 24px 32px;
+            border-radius: 16px;
+            width: calc(100% - 40px);
+            margin-right: 40px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: 0;
+            margin-left: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--eu-blue);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--gray-200);
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--eu-blue);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        /* Compliance Section */
+        .compliance {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+        }
+
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .compliance-card {
+            background: var(--white);
+            border: 2px solid var(--gray-100);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .compliance-card:hover {
+            border-color: var(--eu-blue);
+            transform: translateY(-4px);
+        }
+
+        .compliance-icon {
+            width: 72px;
+            height: 72px;
+            background: var(--gray-50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .compliance-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--eu-blue);
+        }
+
+        .compliance-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+
+        .compliance-card p {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        /* Team Section */
+        .team {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--eu-blue) 0%, var(--eu-blue-light) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .team-info h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .team-info span {
+            font-size: 14px;
+            color: var(--eu-blue);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .team-info p {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: var(--eu-blue);
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .contact p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 32px;
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--white);
+            padding: 20px 40px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--eu-blue);
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .contact-email:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            background: var(--gray-900);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--eu-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .footer-logo span {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin: 0 auto 32px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .features-grid,
+            .compliance-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .features-grid,
+            .compliance-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tokenomics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                padding-left: 60px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 0;
+                margin-right: 0;
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo">
+                    <div class="logo-icon">€</div>
+                    <span class="logo-text">EUROCOIN</span>
+                </a>
+                <nav>
+                    <a href="#vision">Visión</a>
+                    <a href="#tecnologia">Tecnología</a>
+                    <a href="#tokenomics">Tokenomics</a>
+                    <a href="#roadmap">Hoja de Ruta</a>
+                    <a href="#cumplimiento">Cumplimiento</a>
+                    <a href="#contacto">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>La Infraestructura de<br><span>Pagos Digitales</span><br>para Europa</h1>
+                    <p>EUROCOIN es una propuesta de capa de liquidación digital diseñada para fortalecer la autonomía estratégica de la Unión Europea, cumpliendo con el Reglamento MiCA.</p>
+                    <div class="hero-buttons">
+                        <a href="#vision" class="btn btn-primary">Descubre el Proyecto →</a>
+                        <a href="#whitepaper" class="btn btn-secondary">Whitepaper</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="hero-card-header">
+                            <span class="hero-card-title">Suministro Total</span>
+                        </div>
+                        <div class="hero-card-value">1,000,000,000</div>
+                        <div class="hero-card-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">50,000+</div>
+                                <div class="stat-label">TPS</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">PoS</div>
+                                <div class="stat-label">Consenso</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">ZK</div>
+                                <div class="stat-label">Privacidad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="vision">
+        <div class="container">
+            <div class="section-header">
+                <h2>Soberanía Digital para Europa</h2>
+                <p>Una infraestructura diseñada para mantener el control europeo sobre sus sistemas de pago y datos financieros.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Autonomía Estratégica</h3>
+                    <p>Reducción de la dependencia de esquemas de tarjetas y sistemas de pago extranjeros, manteniendo la infraestructura bajo jurisdicción europea.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3>Alta Velocidad</h3>
+                    <p>Capacidad para procesar más de 50,000 transacciones por segundo con liquidación instantánea, muy superior a los sistemas tradicionales.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Cumplimiento MiCA</h3>
+                    <p>Diseño desde su concepción para cumplir con el Reglamento de Mercados de Criptoactivos de la Unión Europea y estándares AML/KYC.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Privacidad ZK-Proof</h3>
+                    <p>Implementación de Zero-Knowledge Proofs para validar transacciones sin exponer datos sensibles, cumpliendo con el GDPR.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Interoperabilidad</h3>
+                    <p>Cumplimiento con el estándar ISO 20022 para comunicación con sistemas bancarios tradicionales como SEPA y TARGET2.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Resiliencia Cuántica</h3>
+                    <p>Implementación de algoritmos criptográficos post-cuánticos para proteger la red frente a amenazas futuras de computación avanzada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>27</h3>
+                    <p>Países de la UE</p>
+                </div>
+                <div class="stat-box">
+                    <h3>50K+</h3>
+                    <p>Transacciones/segundo</p>
+                </div>
+                <div class="stat-box">
+                    <h3>&lt;1%</h3>
+                    <p>Consumo energético vs PoW</p>
+                </div>
+                <div class="stat-box">
+                    <h3>2029</h3>
+                    <p>Adopción masiva proyectada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tokenomics" id="tokenomics">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tokenomics</h2>
+                <p>Modelo económico diseñado para la adopción masiva y la estabilidad del ecosistema.</p>
+            </div>
+            <div class="tokenomics-grid">
+                <div style="display: flex; justify-content: center;">
+                    <svg viewBox="0 0 100 100" style="width: 300px; height: 300px; transform: rotate(-90deg);">
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#E9ECEF" stroke-width="20"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#003399" stroke-width="20" stroke-dasharray="251.2 100.48" stroke-dashoffset="0"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#FFCC00" stroke-width="20" stroke-dasharray="251.2 50.24" stroke-dashoffset="-100.48"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#0A4ABF" stroke-width="20" stroke-dasharray="251.2 37.68" stroke-dashoffset="-150.72"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#6C757D" stroke-width="20" stroke-dasharray="251.2 25.12" stroke-dashoffset="-188.4"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#343A40" stroke-width="20" stroke-dasharray="251.2 12.56" stroke-dashoffset="-213.52"/>
+                    </svg>
+                </div>
+                <div class="token-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #003399;"></div>
+                        <div class="legend-info">
+                            <strong>Ciudadanos (Airdrop)</strong>
+                            <span>Fomentar adopción masiva</span>
+                        </div>
+                        <div class="legend-percent">40%</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FFCC00;"></div>
+                        <div class="legend-info">
+                            <strong>Reserva de Estabilidad</strong>
+                            <span>Respaldo 1:1 en activos líquidos</span>
+                        </div>
+                        <div class="legend-percent">20%</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #0A4ABF;"></div>
+                        <div class="legend-info">
+                            <strong>Gobernanza/Staking</strong>
+                            <span>Incentivo para validadores</span>
+                        </div>
+                        <div class="legend-percent">15%</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #6C757D;"></div>
+                        <div class="legend-info">
+                            <strong>Infraestructura</strong>
+                            <span>Mantenimiento y ciberseguridad</span>
+                        </div>
+                        <div class="legend-percent">10%</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #343A40;"></div>
+                        <div class="legend-info">
+                            <strong>Incentivos Comercio</strong>
+                            <span>Recompensas para PYMES</span>
+                        </div>
+                        <div class="legend-percent">10%</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #212529;"></div>
+                        <div class="legend-info">
+                            <strong>Reserva Estratégica</strong>
+                            <span>Fondo de emergencia</span>
+                        </div>
+                        <div class="legend-percent">5%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="roadmap" id="roadmap">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hoja de Ruta</h2>
+                <p>Un camino progresivo hacia la adopción total, coordinado con las instituciones europeas.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2025</div>
+                        <h3>Fase de Consenso y Notificación</h3>
+                        <p>Finalización de acuerdos NDA con reguladores y notificación formal del White Paper bajo MiCA. Mesas técnicas con BCE y ESMA.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2026 - 2027</div>
+                        <h3>Fase de Pilotaje y Sandbox</h3>
+                        <p>Despliegue de entorno de pruebas controlado con Bancos Centrales nacionales. Validación de interoperabilidad y casos de uso industriales.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2028</div>
+                        <h3>Lanzamiento Gradual</h3>
+                        <p>Emisión inicial para usuarios institucionales y grandes empresas. Liquidación de valores y pagos transfronterizos dentro del EEE.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2029</div>
+                        <h3>Adopción Masiva</h3>
+                        <p>Integración total con el Euro Digital del BCE y disponibilidad para el público general.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="compliance" id="cumplimiento">
+        <div class="container">
+            <div class="section-header">
+                <h2>Cumplimiento Regulatorio</h2>
+                <p>Diseñado para cumplir con los estándares más rigurosos de la Unión Europea.</p>
+            </div>
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <div class="compliance-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>MiCA</h3>
+                    <p>Cumplimiento total con el Reglamento (UE) 2023/1114 para mercados de criptoactivos.</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>AMLD6</h3>
+                    <p>Protocolos KYC integrados mediante Identidad Digital Europea (eIDAS) para prevención de lavado de dinero.</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>GDPR</h3>
+                    <p>Privacidad por diseño según el Reglamento (UE) 2016/679, con ZK-Proofs para protección de datos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="equipo">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fundador</h2>
+                <p>El arquitecto principal del proyecto.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-avatar">LS</div>
+                    <div class="team-info">
+                        <h3>Luis Enrique Silva C.</h3>
+                        <span>Arquitecto Principal</span>
+                        <p>Especialista en arquitecturas DLT, ciberseguridad cuántica y protocolos de consenso. Experto en MiCA y normativas AML/KYC. Diseñador de ecosistemas de pagos programables con enfoque en privacidad e inclusión financiera.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Construyamos el Futuro Digital de Europa</h2>
+                <p>¿Interesado en conocer más sobre EUROCOIN? Contáctanos para recibir más información.</p>
+                <a href="mailto:info@eurocoin.eu" class="contact-email">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    info@eurocoin.eu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">€</div>
+                    <span>EUROCOIN</span>
+                </div>
+                <p class="footer-text">© 2025 EUROCOIN. Todos los derechos reservados. Este proyecto se encuentra en fase de desarrollo y revisión regulatoria.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
